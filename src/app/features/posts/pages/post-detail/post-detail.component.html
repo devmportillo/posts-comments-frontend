@@ -1,0 +1,143 @@
+<div *ngIf="loading" class="spinner-overlay">
+  <p-progressSpinner strokeWidth="4"></p-progressSpinner>
+</div>
+<div class="container-custom py-4">
+  <!-- Botón volver -->
+  <div class="col-12">
+    <a [routerLink]="['/posts']" class="btn btn-outline-secondary mb-3">
+      ← Volver
+    </a>
+  </div>
+
+  <!-- Loading - Corregido -->
+  @if (loading) {
+  <div class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    <p class="mt-3 text-muted">Cargando post...</p>
+  </div>
+  }
+
+  <!-- Contenido del post - Mostrar solo cuando no está cargando y hay post -->
+  @if (!loading && post) {
+  <div class="row">
+    <div class="col-lg-8 mx-auto">
+      <!-- Card del post -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <h2 class="card-title text-primary">{{ post.title }}</h2>
+            <div class="btn-group">
+              <button class="btn btn-warning btn-sm" [routerLink]="['/posts/edit', post._id]">
+                ✏️ Editar
+              </button>
+              <button class="btn btn-danger btn-sm" (click)="deletePost()">
+                🗑️ Eliminar
+              </button>
+            </div>
+
+          </div>
+
+          <div class="text-muted mb-3">
+            <small>👤 {{ post.author }}</small>
+            <small class="ms-3">📅 {{ post.createdAt | date:'dd/MM/yyyy HH:mm' }}</small>
+            @if (post.updatedAt !== post.createdAt) {
+            <small class="ms-3">🔄 Actualizado: {{ post.updatedAt | date:'dd/MM/yyyy HH:mm' }}</small>
+            }
+          </div>
+
+          <hr>
+
+          <div class="post-body mt-3">
+            <p style="white-space: pre-wrap; line-height: 1.8;">
+              {{ post.body }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección de comentarios -->
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h3 class="card-title">💬 Comentarios ({{ comments.length }})</h3>
+
+          <!-- Formulario de comentario -->
+          <div class="bg-light p-3 rounded mb-4">
+            <h5>Escribe un comentario</h5>
+            <form [formGroup]="commentForm" (ngSubmit)="createComment()">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <input type="text" class="form-control" formControlName="name" placeholder="Nombre *" />
+                  @if (commentForm.get('name')?.invalid && commentForm.get('name')?.touched) {
+                  <small class="text-danger">El nombre es requerido</small>
+                  }
+                </div>
+                <div class="col-md-6">
+                  <input type="email" class="form-control" formControlName="email" placeholder="Email *" />
+                  @if (commentForm.get('email')?.invalid && commentForm.get('email')?.touched) {
+                  <small class="text-danger">Email válido es requerido</small>
+                  }
+                </div>
+              </div>
+              <div class="mb-3">
+                <textarea class="form-control" formControlName="body" rows="3"
+                  placeholder="Escribe tu comentario aquí... *"></textarea>
+                @if (commentForm.get('body')?.invalid && commentForm.get('body')?.touched) {
+                <small class="text-danger">El comentario es requerido</small>
+                }
+              </div>
+              <button type="submit" class="btn btn-primary" [disabled]="commentForm.invalid || isSubmittingComment">
+                {{ isSubmittingComment ? 'Enviando...' : 'Enviar comentario' }}
+              </button>
+            </form>
+          </div>
+
+          <!-- Lista de comentarios -->
+          @if (comments.length === 0) {
+          <div class="text-center py-4 text-muted">
+            <p>No hay comentarios aún. ¡Sé el primero en comentar!</p>
+          </div>
+          } @else {
+          <div>
+            @for (comment of comments; track comment._id) {
+            <div class="comment-item p-3 border rounded mb-3">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div>
+                  <strong class="text-primary">{{ comment.name }}</strong>
+                  <small class="text-muted ms-2">{{ comment.email }}</small>
+                </div>
+                <button class="btn btn-danger btn-sm" (click)="deleteComment(comment._id)">
+                  🗑️
+                </button>
+              </div>
+              <p class="text-secondary mb-1">{{ comment.body }}</p>
+              <small class="text-muted">
+                {{ comment.createdAt | date:'dd/MM/yyyy HH:mm' }}
+              </small>
+            </div>
+            }
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- Mensaje de error -->
+  @if (errorMessage) {
+  <div class="alert alert-danger alert-dismissible fade show fixed-top m-3" style="z-index: 9999;" role="alert">
+    {{ errorMessage }}
+    <button type="button" class="btn-close" (click)="clearError()"></button>
+  </div>
+  }
+
+  <!-- Si no hay loading y no hay post -->
+  @if (!loading && !post && !errorMessage) {
+  <div class="text-center py-5">
+    <p class="text-muted">No se encontró el post</p>
+    <button class="btn btn-primary" [routerLink]="['/posts']">Volver al listado</button>
+  </div>
+  }
+</div>

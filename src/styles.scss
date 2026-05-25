@@ -1,0 +1,1042 @@
+// @use "tailwindcss";
+@use "primeicons/primeicons.css";
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+
+html {
+  font-size: 1rem;
+  height: 100%;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #e0e0e0;
+  color: #fdfbfb;
+  padding: 0;
+  margin: 0;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// ================================================================
+
+/* VERTICAL SEPARATOR */
+
+// ================================================================
+
+
+.vertical-separator {
+  width: 0.7px;
+  height: 30px;
+  background-color: #dc0814;
+  margin: 0 10px;
+}
+
+// ================================================================
+
+/* FIN VERTICAL SEPARATOR */
+
+// ================================================================
+
+
+// ================================================================
+
+/* INPUT SEARCH */
+
+// ================================================================
+
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  font-family: 'Roboto', sans-serif;
+  padding-left: 30px;
+  border-radius: 50px;
+  border: 1px solid #dc0814;
+  background-color: white;
+}
+
+.search-input::placeholder {
+  color: rgb(0, 0, 0);
+  font-size: 13px;
+}
+
+.search-icon {
+  position: absolute;
+  right: 10px;
+  
+  background-size: contain;
+  /* Ajusta el tamaño del fondo */
+  width: 24px;
+  /* Ancho del botón */
+  height: 24px;
+  border: none;
+}
+
+// ================================================================
+
+/* FIN INPUT SEARCH */
+
+// ================================================================
+
+
+// ================================================================
+
+/* CARD, DIV */
+
+// ================================================================
+
+
+.cuadro {
+  background-color: white;
+  padding: 20px;
+  border: 1px solid #F4F4F4;
+
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  .form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+
+    .p-float-label {
+      flex: 1;
+      margin-right: 16px;
+
+    }
+
+    .detail-button {
+      background-color: #444444;
+      color: #F4F4F4;
+      border: none;
+    }
+  }
+}
+
+
+.card {
+  background-color: #ffffFF;
+}
+
+
+// ================================================================
+
+/* FIN CARD, DIV */
+
+// ================================================================
+
+// ================================================================
+
+/* SPINNER OVERLAY */
+
+// ================================================================
+
+.spinner-overlay {
+  position: fixed;
+  /* fijo en la pantalla */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  /* ancho total ventana */
+  height: 100vh;
+  /* alto total ventana */
+  background-color: rgba(0, 0, 0, 0.4);
+  /* semitransparente negro */
+  display: flex;
+  justify-content: center;
+  /* centrar horizontal */
+  align-items: center;
+  /* centrar vertical */
+  z-index: 10000;
+  /* encima de todo */
+}
+
+
+// ================================================================
+
+/* FIN SPINNER OVERLAY */
+
+// ================================================================
+
+// ================================================================
+
+/* INPUT TEXT */
+
+// ================================================================
+/* Aplica a todos los inputs con la directiva pInputText */
+.p-inputtext {
+  height: 41px;
+  /* ajusta la altura */
+  line-height: 38px;
+  /* centra el texto verticalmente */
+  padding: 0 12px;
+  /* espacio interno */
+  font-size: 1rem;
+  /* tamaño de texto */
+}
+
+/* Hover, foco o selección */
+.p-inputtext:hover,
+.p-inputtext:focus-within {
+  border-color: #dc0814 !important;
+  /* borde rojo */
+  box-shadow: 0 0 0 2px rgba(220, 8, 20, 0.15);
+  /* sombra roja */
+}
+
+// ================================================================
+
+/* FIN INPUT TEXT */
+
+// ================================================================
+
+// ================================================================
+
+/* TITULOS */
+
+// ================================================================
+
+/* H2 */
+h2 {
+  font-size: 26px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: bold;
+  color: #444444;
+  margin: 20px 0;
+  margin-left: 35px;
+  text-align: left;
+  line-height: 1.5;
+
+  &.primary {
+    color: #007bff;
+  }
+}
+
+h3 {
+  font-size: 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: bold;
+  color: #444444;
+  margin: 20px 0;
+  margin-left: 0px;
+  text-align: left;
+  line-height: 1.5;
+
+  &.primary {
+    color: #007bff;
+  }
+}
+
+
+// ================================================================
+
+/* FIN TITULOS */
+
+// ================================================================
+
+
+// ================================================================
+
+/* TABLAS */
+
+// ================================================================
+
+
+/* Estilo global para DataTable */
+.p-datatable {
+  padding: 1.5rem !important;
+  border: none !important;
+}
+
+/* Encabezado */
+.p-datatable .p-datatable-header {
+  background-color: #f5f5f6 !important;
+  border: 1px solid #dee2e6 !important;
+  color: white !important;
+  // font-weight: bold !important;
+}
+
+/* Paginador */
+.p-datatable .p-paginator {
+  background-color: #f5f5f6 !important;
+  color: #495057 !important;
+  border-top: 1px solid #dee2e6 !important;
+  // padding: 0.5rem !important;
+}
+
+/* Encabezado: líneas finas */
+.p-datatable .p-datatable-thead>tr>th {
+  border: 0.5px solid #dee2e6 !important;
+  /* líneas finas */
+  border-bottom: 0.5px solid #dee2e6 !important;
+  /* línea inferior más delgada */
+  background-color: #F5F5F6;
+  color: #6c757d;
+  font-weight: bold;
+  padding: 1rem;
+}
+
+/* Filas del cuerpo: sin líneas */
+.p-datatable .p-datatable-tbody>tr>td {
+  // border: none !important;
+  border: 0.5px solid #dee2e6 !important; /* líneas finas */
+  padding: 0.75rem; /* mantiene espacio interno */
+}
+
+/* Pie de tabla / Paginador: líneas finas alrededor */
+.p-datatable .p-paginator {
+  background-color: #f5f5f6 !important;
+  color: #495057 !important;
+  border: 0.5px solid #dee2e6 !important;
+  /* borde fino alrededor del paginador */
+  padding: 0.5rem !important;
+}
+
+/* Página activa en paginador */
+.p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
+  background-color: #dc0814 !important;
+  border-color: #007bff !important;
+  color: white !important;
+}
+
+/* Dropdown trigger flecha */
+.p-dropdown .p-dropdown-trigger-icon.p-icon {
+  color: #dc0814 !important;
+}
+
+/* Página actual en el paginator */
+.p-paginator-page.p-paginator-page-selected {
+  --p-paginator-nav-button-selected-background: #dc0814 !important;
+  --p-paginator-nav-button-selected-color: white !important;
+}
+
+.p-select-option.p-select-option-selected {
+  --p-select-option-selected-background: #dc0814 !important;
+  --p-select-option-selected-color: white !important;
+}
+
+.p-select-option.p-select-option-selected.p-focus {
+  --p-select-option-selected-focus-background: #eb4949;
+  --p-select-option-selected-focus-color: white !important;
+}
+
+/* Dropdown trigger flecha */
+.p-dropdown .p-dropdown-trigger-icon.p-icon {
+  color: #dc0814 !important;
+}
+
+// ================================================================
+
+/*BOTONES*/
+
+// ================================================================
+
+//Boton principal
+.custom-button .p-button {
+  background-color: #DC0814 !important;
+  /* Cambia el color de fondo del botón */
+  height: 41px;
+  border: none !important;
+  /* Opcional: elimina el borde */
+  color: white !important;
+  /* Cambia el color del texto */
+}
+
+.custom-button .p-button:hover {
+  background-color: #f40505 !important;
+  /* Cambia el color de fondo al pasar el ratón */
+}
+
+.custom-button .pi {
+  color: white !important;
+  /* Asegúrate de que el icono también tenga el color correcto */
+}
+
+//second-btn
+.second-btn>.p-button {
+  background-color: #f4f4f4 !important; // Fondo claro
+  border: 2px solid #444444 !important; // Borde azul
+  color: #444444 !important; // Color del texto  
+  box-shadow: none !important;
+  width: 40px !important;
+  /* Mismo ancho que alto */
+  height: 41px !important;
+  /* Alto fijo */
+  justify-content: center;
+  border-radius: 3px !important;
+  margin-left: 10px !important;
+  margin-right: 10px !important;
+}
+
+/* 🔹 Cambio al pasar el mouse */
+.second-btn > .p-button:hover {
+  background-color: #444444 !important; /* Fondo azul */
+  color: #ffffff !important; /* Texto blanco */
+}
+
+/* Aplica color a todos los botones con estas clases */
+.p-button-text {
+  color: #444444 !important; /* color del ícono/texto */
+  background-color: transparent !important; /* mantén fondo transparente */
+}
+
+.p-button-text.p-button-rounded.p-button-plain:hover {
+  color: #ff4d4d !important; /* color al pasar el cursor */
+}
+
+
+/* BOTONES PARA CRUD */
+
+//editar-btn
+.editar-btn>.p-button {
+  background-color: #f4f4f4 !important; // Fondo claro
+  border: 2px solid #087e8b !important; // Borde azul
+  color: #087e8b !important; // Color del texto  
+  box-shadow: none !important;
+  width: 40px !important;
+  /* Mismo ancho que alto */
+  height: 41px !important;
+  /* Alto fijo */
+  justify-content: center;
+  border-radius: 3px !important;
+  margin-left: 10px !important;
+  margin-right: 10px !important;
+}
+
+/* 🔹 Cambio al pasar el mouse */
+.editar-btn > .p-button:hover {
+  background-color: #087e8b !important; /* Fondo azul */
+  color: #ffffff !important; /* Texto blanco */
+}
+
+
+//eliminar-btn
+.eliminar-btn>.p-button {
+  background-color: #f4f4f4 !important; // Fondo claro
+  border: 2px solid #DC0814 !important; // Borde azul
+  color: #DC0814 !important; // Color del texto  
+  box-shadow: none !important;
+  width: 40px !important;
+  /* Mismo ancho que alto */
+  height: 41px !important;
+  /* Alto fijo */
+  justify-content: center;
+  border-radius: 3px !important;
+  margin-left: 10px !important;
+  margin-right: 10px !important;
+}
+
+/* 🔹 Cambio al pasar el mouse */
+.eliminar-btn > .p-button:hover {
+  background-color: #DC0814 !important; /* Fondo azul */
+  color: #ffffff !important; /* Texto blanco */
+}
+
+ .custom2-button .p-button {
+  background-color: #444444 !important;
+  /* Cambia el color de fondo del botón */
+  height: 41px;
+  border: none !important;
+  /* Opcional: elimina el borde */
+  color: white !important;
+  margin-left: 10px; 
+  /* Cambia el color del texto */
+}
+
+.custom2-button .p-button:hover {
+  background-color: #514d4d !important;
+  /* Cambia el color de fondo al pasar el ratón */
+}
+
+.custom2-button .pi {
+  color: white !important;
+  /* Asegúrate de que el icono también tenga el color correcto */
+}
+
+
+//  BOTONES MODAL CD
+//Marcar Referencia
+.marcar-referencia-btn>.p-button {
+  background-color: #f4f4f4 !important; // Fondo claro
+  border: 2px solid #087e8b !important; // Borde azul
+  color: #087e8b !important; // Color del texto  
+  box-shadow: none !important;
+  width: 150px !important;
+  /* Mismo ancho que alto */
+  height: 35px !important;
+  /* Alto fijo */
+  justify-content: center;
+  border-radius: 3px !important;
+  margin-left: 10px !important;
+  margin-right: 10px !important;
+}
+
+/* 🔹 Cambio al pasar el mouse */
+.marcar-referencia-btn > .p-button:hover {
+  background-color: #087e8b !important; /* Fondo azul */
+  color: #ffffff !important; /* Texto blanco */
+}
+
+//Limpiar/Cancelar Referencia
+.limpiar-cancelar-referencia-btn>.p-button {
+  background-color: #f4f4f4 !important; // Fondo claro
+  border: 2px solid #444444 !important; // Borde azul
+  color: #444444 !important; // Color del texto  
+  box-shadow: none !important;
+  width: 150px !important;
+  /* Mismo ancho que alto */
+  height: 35px !important;
+  /* Alto fijo */
+  justify-content: center;
+  border-radius: 3px !important;
+  margin-left: 10px !important;
+  margin-right: 10px !important;
+}
+
+/* 🔹 Cambio al pasar el mouse */
+.limpiar-cancelar-referencia-btn > .p-button:hover {
+  background-color: #444444 !important; /* Fondo azul */
+  color: #ffffff !important; /* Texto blanco */
+}
+
+//Guardar Referencia 
+.guardar-referencia-btn>.p-button {
+  background-color: #f4f4f4 !important; // Fondo claro
+  border: 2px solid #DC0814 !important; // Borde azul
+  color: #DC0814 !important; // Color del texto  
+  box-shadow: none !important;
+  width: 150px !important;
+  /* Mismo ancho que alto */
+  height: 35px !important;
+  /* Alto fijo */
+  justify-content: center;
+  border-radius: 3px !important;
+  margin-left: 10px !important;
+  margin-right: 10px !important;
+}
+
+/* 🔹 Cambio al pasar el mouse */
+.guardar-referencia-btn > .p-button:hover {
+  background-color: #DC0814 !important; /* Fondo azul */
+  color: #ffffff !important; /* Texto blanco */
+}
+
+// Centrar BOTONES MODAL Agregar Referencia
+.agregar-ref {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 0px 0;
+}
+
+
+
+// ================================================================
+
+/*FIN BOTONES*/
+
+// ================================================================
+
+// ================================================================
+
+/* EFECTO TRANSICION FILAS EN TABLAS */
+
+// ================================================================
+
+.fade-in-left {
+  animation: fadeInLeft 1.5s ease forwards;
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-90px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// ================================================================
+
+/* FIN EFECTO TRANSICION FILAS EN TABLAS */
+
+// ================================================================
+
+// ================================================================
+
+/* MODALES LINEA ROJA */
+
+// ================================================================
+
+/* ===== ESTILO GENERAL PARA TODOS LOS MODALES ===== */
+
+.p-dialog .p-dialog-header {
+  border-bottom: 2px solid #DC0814 !important;
+  padding: 0.5rem 1.5rem 0.5rem 20px; /* mismo padding que el texto */  
+  margin-right: 20px;
+  margin-left: 20px; /* eliminamos margen extra para alinear con el texto */
+  box-sizing: border-box; /* asegura que el padding no expanda el ancho */
+}
+
+/* ===== SOLO PARA EL MODAL MAPA ===== */
+
+/* Aplica separadores verticales rojos dentro del modal del mapa */
+p-dialog[header="Mapa"], /* si usas [header]="mapaHeader", usa en su lugar una clase en el <p-dialog> */
+p-dialog[header="Mapa"] .p-dialog-content {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+/* Agrega líneas verticales rojas entre elementos internos del modal */
+p-dialog[header="Mapa"] .modal-content > *:not(:last-child) {
+  border-right: 2px solid #DC0814;
+  padding-right: 1rem;
+  margin-right: 1rem;
+}
+
+/* Botón de cierre */
+.header-container {
+  display: flex;
+  justify-content: space-between; /* Mapa a la izquierda, acciones a la derecha */
+  align-items: center;            /* Centra verticalmente */
+  width: 100%;
+  position: relative;
+  padding: 0rem 0rem 0rem 0rem; /* mismo padding que el texto */      
+  margin-left: -18px; /* eliminamos margen extra para alinear con el texto */               /* Espaciado horizontal si quieres */
+}
+
+.header-actions {
+  display: flex;
+  align-items: center; /* Centra verticalmente separador y botón */
+  margin-left: auto; 
+  margin-right: -35px; 
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* Alinea todo a la izquierda */
+  gap: 10px; /* Espacio entre "Resumen", separador y "Por Placa" */
+  font-size: 20px; /* Fuente más grande */
+  // font-weight: bold;
+}
+
+.header-title .text-black {
+  color: #444444; /* Texto negro */
+}
+
+.text-red {
+  color: #dc0814;  
+  font-weight: bold;
+}
+
+.vertical-separator-sidenav {
+  width: 3px;               /* Más grueso */
+  background-color: #dc0814;
+  height: 30px;
+  margin-right: 8px;        /* Espacio entre separador y botón */
+}
+
+.vertical-separator-texto {
+  width: 3px;               /* Más grueso */
+  background-color: #dc0814;
+  height: 30px;
+  margin-right: 2px;        /* Espacio entre separador y botón */
+}
+
+.btn-close-modal {
+  cursor: pointer;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 3px solid #dc0814;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+
+  &:hover {
+    background-color: #ffe5e5;
+    transform: scale(1.1);
+  }
+
+  .pi-times {
+    color: #dc0814;
+    font-size: 15px;
+    display: block;
+    line-height: 155;
+  }
+}
+// ================================================================
+
+/* FIN MODALES */
+
+// ================================================================
+
+// ================================================================
+
+/* INICIO TOOLTIP */
+
+// ================================================================
+// .p-tooltip {
+// --p-tooltip-background: #b30710;
+
+.p-tooltip {
+  --p-tooltip-background: #444444 !important;
+  --p-tooltip-max-width: 600px;
+}
+  
+// ================================================================
+
+/* FIN TOOLTIP */
+
+// ================================================================
+
+
+// ================================================================
+
+/* ESTILO PARA SWEET ALERT */
+
+// ================================================================
+
+// GUARDAR
+
+.custom-swal-popup {
+  width: 750px !important;
+  height: 350px;
+  // padding: 20px !important;
+  border-radius: 12px;
+  background: #ffffff !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+}
+
+/* Encabezado alineado a la izquierda */
+.swal-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px; /* padding a los lados para que coincida con la linea horizontal */
+  margin-bottom: 8px;
+}
+
+.swal-header-left {
+  color: #444444;
+  font-weight: normal;
+  // font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+}
+
+.swal-header-separator {
+  display: inline-block;
+  width: 2px;
+  height: 22px;
+  background: #DC0814;
+  vertical-align: middle;
+}
+
+.swal-header-right {
+  color: #DC0814;
+  font-weight: bold;
+  // font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+}
+
+/* Línea horizontal debajo del encabezado, extendida con padding a los lados */
+.swal-divider {
+  border: none;
+  height: 2px;
+  background-color: #DC0814;
+  width: calc(100% - 7.5px); /* ajusta el ancho al padding lateral */
+  margin: 0 4px; /* coincide con el padding del encabezado */
+}
+
+/* Cuerpo del mensaje */
+.swal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-top: 30px; /* espacio debajo de la línea */
+}
+
+.swal-message {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  color: #444444;
+  font-weight: 400;
+  text-align: center;
+}
+
+/* Botón cerrar */
+.swal-close-btn {
+  display: block;
+  width: 220px;
+  margin: 40px auto 0 auto;
+  background-color: #DC0814;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 0;
+  // font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+
+.swal-close-btn:hover {
+  background-color: #b60710;
+}
+
+/* Icono de éxito (check) animado */
+.swal-icon--success {
+  border-color: #a5dc86;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  position: relative;
+  margin: 30px auto;
+  display: block;
+}
+
+/* Círculos animados */
+.swal-icon--success::before,
+.swal-icon--success::after {
+  content: '';
+  position: absolute;
+  width: 91px;
+  height: 80px;
+  border-radius: 50%;
+  border: 4px solid rgba(165, 220, 134, 0.2);
+  top: 0;
+  left: 0;
+  // animation: rotate-circle 4.25s ease-in;
+}
+
+/* Líneas del check */
+.swal-icon--success-line {
+  height: 5px;
+  background-color: #a5dc86;
+  display: block;
+  position: absolute;
+  border-radius: 2px;
+}
+
+/* Línea corta del check */
+.swal-icon--success-line--tip {
+  top: 40px;
+  left: 24px;
+  width: 20px;
+  transform: rotate(45deg);
+  animation: tip 0.75s;
+}
+
+/* Línea larga del check */
+.swal-icon--success-line--long {
+  top: 35px;
+  left: 34px;  
+  width: 40px;
+  transform: rotate(-45deg);
+  animation: long 0.75s;
+}
+
+/* Animaciones */
+@keyframes rotate-circle {
+  0% { transform: rotate(-45deg); }
+  5% { transform: rotate(-45deg); }
+  12% { transform: rotate(-405deg); }
+  100% { transform: rotate(-405deg); }
+}
+
+@keyframes tip {
+  0% { width: 0; left: 24px; top: 38px; }
+  54% { width: 0; left: 24px; top: 38px; }
+  70% { width: 18px; left: 24px; top: 38px; }
+  100% { width: 18px; left: 24px; top: 38px; }
+}
+
+@keyframes long {
+  0% { width: 0; left: 34px; top: 30px; }
+  65% { width: 0; left: 34px; top: 30px; }
+  84% { width: 40px; left: 34px; top: 30px; }
+  100% { width: 40px; left: 34px; top: 30px; }
+}
+
+
+// ELIMINAR
+
+/* Icono de basura */
+.swal-icon-trash {
+  display: flex;
+  justify-content: center;
+  margin: 30px auto;
+}
+
+/* Pregunta */
+.swal-message-eliminar {
+  font-family: 'Montserrat';
+  font-size: 30px;
+  color: #444444;
+  font-weight: 400;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Botones */
+.swal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.swal-cancel-btn {
+  background-color: #F4F4F4;
+  color: #444444;
+  border: 2px solid #444444;
+  border-radius: 5px;
+  // font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+
+.swal-cancel-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.swal-delete-btn {
+  background-color: #DC0814;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  // font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+
+.swal-delete-btn:hover {
+  background-color: #b60710;
+}
+
+
+// ERROR
+/* Icono de advertencia (!) animado */
+.swal-icon--warning {
+  border: 4px solid #DC0814;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  position: relative;
+  margin: 30px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;  
+}
+
+/* Línea vertical del "!" */
+.swal-icon--warning-line {
+  width: 6px;
+  height: 0; /* inicia invisible */
+  background-color: #DC0814;
+  border-radius: 3px;
+  animation: warning-line-appear 0.3s forwards ease-out;
+  animation-delay: 0.15s;
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Punto del "!" */
+.swal-icon--warning-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #DC0814;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  animation: warning-dot-pop 0.25s forwards ease-out;
+  animation-delay: 0.15s;
+}
+
+/* Animaciones */
+@keyframes warning-line-appear {
+  0% { height: 0; opacity: 0; }
+  100% { height: 30px; opacity: 1; }
+}
+
+@keyframes warning-dot-pop {
+  0% { transform: translateX(-50%) scale(0); opacity: 0; } 
+  100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+// ================================================================
+
+/* CONTENEDOR BOTONES  */
+
+// ================================================================
+.button-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  /* Alinea verticalmente los elementos */
+  justify-content: flex-start;
+  /* Alinea los elementos a la izquierda */
+
+  ::ng-deep .p-multiselect {
+    width: 100%;
+  }
+}
+
+.button-container>div {
+  // flex: 1 1 auto; /* Hace que los elementos dentro del contenedor ocupen el espacio disponible */
+  min-width: 20px;
+  /* Asegura un tamaño mínimo para cada elemento */
+  margin-left: 10px;
+  /* Añade margen izquierdo de 10px a cada div */
+}
+
+.button-container>span {
+  margin-left: 10px;
+  /* Añade margen izquierdo de 10px al span */
+}
+
+.button-container p-dropdown,
+.button-container p-calendar,
+.button-container p-button {
+  width: 100%;
+  /* Asegura que los dropdowns, calendarios y botones ocupen todo el ancho disponible */
+}
+
+// .p-button-text {
+
+//   --p-button-text-primary-hover-background: #f27474 !important;
+// }
+// ================================================================
+
+/* FIN CONTENEDOR BOTONES */
+
+// ================================================================
+
